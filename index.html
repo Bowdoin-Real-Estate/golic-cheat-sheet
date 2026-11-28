@@ -429,7 +429,7 @@ function renderTP(){
 const NEWSLG=['nfl','cfb','nba','nhl','mlb','cbb','wnba','epl'];
 async function loadNews(){
   const all=[];
-  await Promise.all(NEWSLG.map(async k=>{try{const j=await api(`${B}${LG[k].p}/news?limit=15`);for(const a of j.articles||[])all.push({k,id:a.id,h:a.headline,d:a.description,t:a.published||a.lastModified,u:a.links?.web?.href,type:a.type})}catch(e){}}));
+  await Promise.all(NEWSLG.map(async k=>{try{const j=await api(`${B}${LG[k].p}/news?limit=25`);for(const a of j.articles||[])if(a.type!=='Recap'&&a.type!=='Preview')all.push({k,id:a.id,h:a.headline,d:a.description,t:a.published||a.lastModified,u:a.links?.web?.href,type:a.type})}catch(e){}}));
   const seen=new Set();S.news=all.filter(a=>a.h&&!seen.has(a.id)&&seen.add(a.id)).sort((a,b)=>new Date(b.t)-new Date(a.t));
   $('newsStamp').textContent='auto-updates · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
   renderNews();
